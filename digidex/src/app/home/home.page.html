@@ -1,0 +1,94 @@
+<ion-header class="gradient-header">
+  <ion-toolbar>
+    <ion-title>
+      DigiDex
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<div class="searchbar-custom">
+  <ion-searchbar
+    placeholder="Buscar Digimon..."
+    [debounce]="300"
+    (ionInput)="filterDigimons($event)">
+  </ion-searchbar>
+  <div class="sort-bar">
+    <span class="sort-label">Ordenar:</span>
+    <div class="sort-chips">
+      <button
+        class="sort-chip"
+        [class.sort-chip--active]="sortBy === 'name'"
+        (click)="setSortBy('name')">
+        <span class="sort-chip-icon">A-Z</span>
+        @if (sortBy === 'name') {
+          <span class="sort-chip-arrow">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
+        }
+      </button>
+      <button
+        class="sort-chip"
+        [class.sort-chip--active]="sortBy === 'level'"
+        (click)="setSortBy('level')">
+        <span class="sort-chip-icon">Nivel</span>
+        @if (sortBy === 'level') {
+          <span class="sort-chip-arrow">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
+        }
+      </button>
+      @if (sortBy) {
+        <button class="sort-chip sort-chip--clear" (click)="clearSort()">
+          ✕
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<ion-content class="content-bg">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle-outline"
+      refreshingSpinner="circles">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  @if (isLoading) {
+    <ion-list class="list-custom">
+      @for (item of [1,2,3,4,5,6]; track item) {
+        <ion-item class="skeleton-item" lines="none">
+          <ion-avatar slot="start">
+            <ion-skeleton-text animated></ion-skeleton-text>
+          </ion-avatar>
+          <ion-label>
+            <h2><ion-skeleton-text animated style="width: 60%"></ion-skeleton-text></h2>
+            <p><ion-skeleton-text animated style="width: 40%"></ion-skeleton-text></p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  } @else {
+    <ion-list class="list-custom">
+      @for (digimon of filteredDigimons; track digimon.name) {
+        <ion-item class="digimon-item" lines="none" button [routerLink]="['/detail', digimon.name]">
+          <div class="digimon-avatar" slot="start">
+            <img [src]="digimon.img" [alt]="digimon.name" />
+          </div>
+          <ion-label class="digimon-label">
+            <h2>{{ digimon.name }}</h2>
+            <p>
+              <span class="level-badge level-badge--{{ digimon.level.toLowerCase() }}">
+                {{ digimon.level }}
+              </span>
+            </p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+
+    @if (filteredDigimons.length === 0) {
+      <div id="container">
+        <div class="empty-state-icon">🔍</div>
+        <strong>Sin resultados</strong>
+        <p>No se encontraron Digimons con ese nombre.</p>
+      </div>
+    }
+  }
+</ion-content>

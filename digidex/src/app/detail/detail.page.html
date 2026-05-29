@@ -1,0 +1,54 @@
+<ion-header class="gradient-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="content-bg">
+  @if (isLoading) {
+    <div class="spinner-container">
+      <ion-spinner name="circles"></ion-spinner>
+      <p>Cargando Digimon...</p>
+    </div>
+  } @else if (digimon) {
+    <ion-card class="detail-card">
+      <div class="card-image-wrapper">
+        <img [src]="digimon.img" [alt]="digimon.name" />
+      </div>
+      <div class="card-gradient-divider"></div>
+      <ion-card-header>
+        <ion-card-title>{{ digimon.name }}</ion-card-title>
+        <ion-card-subtitle>
+          <span class="level-badge-detail level-badge-detail--{{ digimon.level.toLowerCase() }}">
+            {{ digimon.level }}
+          </span>
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="info-grid">
+          <div class="info-row">
+            <div class="info-icon info-icon--name">🏷️</div>
+            <div class="info-content">
+              <div class="info-label">Nombre</div>
+              <div class="info-value">{{ digimon.name }}</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon info-icon--level">📊</div>
+            <div class="info-content">
+              <div class="info-label">Nivel</div>
+              <div class="info-value">{{ digimon.level }}</div>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  } @else {
+    <div id="container">
+      <strong>Digimon no encontrado</strong>
+    </div>
+  }
+</ion-content>
